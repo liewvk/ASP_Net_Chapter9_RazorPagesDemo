@@ -1,0 +1,16 @@
+﻿@page
+@model RazorPagesDemo.Pages.GreetingModel
+
+@{
+    ViewData["Title"] = "Greeting";
+}
+
+<h1>Personal Greeting</h1>
+
+<p class="alert alert-info">@Model.Message</p>
+
+<a asp-page="/Greeting"
+   asp-route-name="Alex"
+   class="btn btn-primary">
+    Greet Alex
+</a>

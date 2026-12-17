@@ -1,0 +1,37 @@
+﻿@page
+@model RazorPagesDemo.Pages.BmiModel
+@{
+    ViewData["Title"] = "BMI Calculator";
+}
+<h1>BMI Calculator</h1>
+<form method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Weight">Weight (kg)</label>
+        <input asp-for="Weight" type="number"
+               step="0.1" class="form-control" />
+        <span asp-validation-for="Weight"
+              class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Height">Height (m)</label>
+        <input asp-for="Height" type="number"
+               step="0.01" class="form-control" />
+        <span asp-validation-for="Height"
+              class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">
+        Calculate BMI
+    </button>
+</form>
+@if (Model.Result.HasValue)
+{
+    <div class="alert alert-success mt-3">
+        BMI: @Model.Result.Value.ToString("F2")
+    </div>
+}
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

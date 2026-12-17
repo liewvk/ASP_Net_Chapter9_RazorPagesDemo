@@ -1,0 +1,12 @@
+﻿@page
+@model RazorPagesDemo.Pages.ChooseCourseModel
+<h1>Choose a Course</h1>
+<form method="post">
+    <label asp-for="Course"></label>
+    <input asp-for="Course" class="form-control" />
+    <span asp-validation-for="Course"
+          class="text-danger"></span>
+    <button class="btn btn-primary mt-2">
+        Continue
+    </button>
+</form>
